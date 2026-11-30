@@ -47,7 +47,7 @@ const title = section ? t[section] : p.role;
     <ProfileSections locale={locale} section="credentials"/>
   </>}
   {section==='resume' && <>
-    <header class="page-intro"><p class="eyebrow">{p.location}</p><h1>{h.resume}</h1><p class="muted">{h.resumeIntro}</p><p class="muted text-sm mt-4">{h.pdfPending}</p></header>
+    <header class="page-intro"><p class="eyebrow">{p.location}</p><h1>{h.resume}</h1><p class="muted">{h.resumeIntro}</p><a class="button primary mt-4" href="/resume/thomas-filemon.pdf" download>{locale==="en"?"Download resume (PDF)":"Unduh resume (PDF)"}</a></header>
     <div class="resume-sheet"><h2 class="text-2xl font-semibold">Thomas Filemon, S.Kom.</h2><p class="muted">{p.role}</p><p class="mt-4">{p.intro}</p><ProfileSections locale={locale} section="experience"/><ProfileSections locale={locale} section="skills"/><ProfileSections locale={locale} section="education"/><ProfileSections locale={locale} section="credentials"/></div>
   </>}
   {section==='contact' && <>
@@ -59,6 +59,6 @@ const title = section ? t[section] : p.role;
   {section==='projects' && <>
     <header class="page-intro"><p class="eyebrow">Thomas Filemon</p><h1>{t.projects}</h1><p class="muted">{h.projectsIntro}</p></header>
     <SelectedWork locale={locale} catalog/>
-    <article class="panel"><p class="eyebrow">{h.freelance}</p><h2 class="item-title">Freight Management System</h2><p class="muted mt-2">{p.experience[1].details[2]}</p></article>
+    
   </>}
 </Base>

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { localizedPath, type Locale } from '../i18n/routes';
+import { ArrowLeft, ArrowUpRight } from '@lucide/astro';
+interface Props { entry:CollectionEntry<'projects'> }
+const {entry}=Astro.props;
+const data=entry.data;
+const locale:Locale=data.language;
+const {Content}=await render(entry);
+const en=locale==='en';
+const statuses={production:en?'Deployed portfolio fork':'Fork portfolio ter-deploy','in-development':en?'In development':'Dalam pengembangan',experimental:en?'Experimental':'Eksperimental',freelance:en?'Freelance · status unverified':'Freelance · status belum terverifikasi'};
+const diagram=data.architecture;
+---
+<Base locale={locale} path={'/projects/'+data.slug+'/'} title={data.title} description={data.description} noIndex>
+  <a class="inline-link" href={localizedPath(locale,'/projects/')}><ArrowLeft size={17} aria-hidden="true"/>{en?'All projects':'Semua proyek'}</a>
+  <header class="page-intro project-intro"><p class="eyebrow">{statuses[data.status]}</p><h1>{data.title}</h1><p class="muted">{data.description}</p><ul class="tags mt-5">{data.technologies.map(t=><li>{t}</li>)}</ul><div class="actions">{data.demo&&<a class="button primary" href={data.demo}>{en?'Open live application':'Buka aplikasi'}<ArrowUpRight size={17} aria-hidden="true"/></a>}{data.repository&&<a class="button secondary" href={data.repository}>GitHub<ArrowUpRight size={17} aria-hidden="true"/></a>}</div></header>
+  {data.cover&&<figure class="case-figure"><img src={data.cover} alt={data.coverAlt!} width={data.coverWidth} height={data.coverHeight}/>{data.coverCaption && <figcaption class="muted">{data.coverCaption}</figcaption>}</figure>}
+  {diagram&&<section class="architecture-panel panel" aria-label={en?'Architecture overview':'Ringkasan arsitektur'}><h2 class="section-title">{en?'Architecture at a glance':'Ringkasan arsitektur'}</h2><ol class="architecture-flow">{diagram.map(step=><li>{step}</li>)}</ol></section>}
+  <article class="case-prose"><Content/></article>
+</Base>

@@ -1,2 +1,3 @@
 # Project content
-Add paired Markdown entries under en/ and id/ using the same slug. Keep published false until approved. No real project content is added in Phase 1. Required metadata is defined in src/content.config.ts. Cover images must have alternative text.
+Add paired Markdown entries under projects/en/ and projects/id/ using the same stable slug. Keep published false until owner approval; published entries require both languages. Set featured to include on the homepage; the catalog and detail routes are generated automatically.
+Required metadata: title, slug, language, description, status, technologies. Optional repository/demo URLs, cover with alt text and intrinsic dimensions, cover caption, architecture (localized sequence), publication date. See src/content.config.ts. Store only approved, authentic images in public/projects/. No component or route edits needed to add a project. Keep source attribution and limitations in Markdown.

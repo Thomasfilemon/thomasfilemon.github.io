@@ -73,3 +73,21 @@ header nav a{color:var(--muted);min-height:44px;display:inline-flex;align-items:
 header nav a[aria-current="page"]{color:var(--text);font-weight:650;text-decoration:underline;text-underline-offset:7px}
 header nav a:hover{color:var(--accent)}
 header select{min-height:44px}
+.project-cover{width:100%;height:auto;object-fit:contain;border:1px solid var(--border);border-radius:.65rem;background:#0c1017}
+.project-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:auto}
+.project-actions a{min-height:44px}
+.project-intro{margin-top:2rem}
+.case-figure{max-width:56rem;margin:2rem 0}
+.case-figure img,.case-prose img{display:block;max-width:100%;height:auto;border:1px solid var(--border);border-radius:.75rem}
+.case-figure figcaption{font-size:.85rem;margin-top:.6rem}
+.architecture-panel{max-width:56rem;margin:2rem 0}
+.architecture-flow{display:grid;gap:1rem;list-style:none;padding:0}
+.architecture-flow li{border:1px solid var(--border);border-radius:.5rem;padding:.8rem;text-align:center;font-weight:500;position:relative}
+.architecture-flow li:not(:last-child)::after{content:"↓";position:absolute;bottom:-1.35rem;left:50%;color:var(--accent)}
+.case-prose{max-width:48rem;font-size:1.04rem;line-height:1.75}
+.case-prose h2{font-size:1.65rem;letter-spacing:-.035em;font-weight:650;margin:2.4rem 0 .8rem}
+.case-prose p{margin:.8rem 0}
+.case-prose ul{list-style:disc;padding-left:1.35rem;margin:1rem 0}
+.case-prose li+li{margin-top:.5rem}
+.case-prose a{text-decoration:underline;overflow-wrap:anywhere}
+@media(min-width:700px){.architecture-flow{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}.architecture-flow li:not(:last-child)::after{content:"→";bottom:auto;left:auto;right:-1.05rem;top:50%;transform:translateY(-50%)}}

@@ -1,17 +1,23 @@
 ---
 import { profile } from '../data/profile';
+import { publishedProjects } from '../content/published';
 import { localizedPath,type Locale } from '../i18n/routes';
 import { ArrowUpRight, ArrowRight } from '@lucide/astro';
 interface Props {locale:Locale; catalog?:boolean}
 const {locale,catalog=false}=Astro.props;
 const p=profile[locale];
+const projects=(await publishedProjects()).filter(e=>e.data.language===locale && (catalog || e.data.featured)).sort((a,b)=>Number(b.data.featured)-Number(a.data.featured)||Number(b.data.status==='production')-Number(a.data.status==='production')||a.data.title.localeCompare(b.data.title));
+const status = {en:{production:'Deployed portfolio fork','in-development':'In development',experimental:'Experimental',freelance:'Freelance · status unverified'},id:{production:'Fork portfolio ter-deploy','in-development':'Dalam pengembangan',experimental:'Eksperimental',freelance:'Freelance · status belum terverifikasi'}}[locale];
 ---
 <section class="content-section" aria-labelledby="selected-work">
   <div class="section-heading"><h2 id="selected-work" class="section-title">{p.headings.selected}</h2>{!catalog && <a href={localizedPath(locale,'/projects/')} class="inline-link">{p.headings.project}<ArrowRight size={16} aria-hidden="true"/></a>}</div>
-  <div class="project-grid">{p.projects.map((project,i)=><article class:list={['panel','project-card',i===0&&'flagship']}>
-    <div class="project-top"><span class="eyebrow">0{i+1} / {i===0?(locale==='en'?'FEATURED':'UNGGULAN'):(locale==='en'?'PROJECT':'PROYEK')}</span><span class="status-label">{project.type}</span></div>
+  <div class="project-grid">{projects.map(({data:project},i)=><article class:list={['panel','project-card',i===0&&'flagship']}>
+    <div class="project-top"><span class="eyebrow">0{i+1} / {project.featured?(locale==='en'?'FEATURED':'UNGGULAN'):(locale==='en'?'PROJECT':'PROYEK')}</span><span class="status-label">{status[project.status]}</span></div>
+    {project.cover && <img class="project-cover" src={project.cover} alt={project.coverAlt!} loading="lazy" decoding="async" width={project.coverWidth} height={project.coverHeight}/>}
     <h3>{project.title}</h3><p class="muted">{project.description}</p>
-    <ul class="tags">{project.stack.map(t=><li>{t}</li>)}</ul>
-    <a href={project.url} class="inline-link">{project.action}<ArrowUpRight size={16} aria-hidden="true"/></a>
+    <ul class="tags">{project.technologies.map(t=><li>{t}</li>)}</ul>
+    <div class="project-actions"><a href={localizedPath(locale,'/projects/'+project.slug+'/')} class="inline-link">{locale==='en'?'Read case study':'Baca studi kasus'}<ArrowRight size={16} aria-hidden="true"/></a>
+    {project.demo && <a href={project.demo} class="inline-link">{locale==='en'?'Live demo':'Demo'}<ArrowUpRight size={16} aria-hidden="true"/></a>}
+    {project.repository && <a href={project.repository} class="inline-link">GitHub<ArrowUpRight size={16} aria-hidden="true"/></a>}</div>
   </article>)}</div>
 </section>

@@ -46,3 +46,21 @@ test('personal branding content and contact channels are present in both languag
     await expect(page.locator('main a[href="mailto:thomasfilemon22@gmail.com"]')).toBeVisible();
   }
 });
+test('project details, locale context and optional links',async({page})=>{
+ for(const prefix of ['', '/id']){
+  await page.goto(prefix+'/projects/');
+  await expect(page.getByRole('heading',{name:'Freight Management System'})).toBeVisible();
+  await page.locator('main a[href="'+prefix+'/projects/thomas-idx-lab/"]').click();
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Thomas IDX Lab');
+  await expect(page.locator('main img').first()).toBeVisible();
+  await page.getByRole('link',{name:prefix?'English':'Bahasa Indonesia',exact:true}).click();
+  await expect(page).toHaveURL(new RegExp((prefix?'':'/id')+'/projects/thomas-idx-lab/$'));
+  await page.goto(prefix+'/projects/courthost/');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('CourtHost');
+  await page.goto(prefix+'/projects/freight-management/');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Freight Management System');
+  await expect(page.locator('main a[href^="https://github.com"]')).toHaveCount(0);
+  await page.goto(prefix+'/resume/');
+  await expect(page.locator('main a[href="/resume/thomas-filemon.pdf"]')).toBeVisible();
+ }
+});
