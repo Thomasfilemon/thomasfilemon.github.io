@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { publishedProjects } from '../content/published';
+await publishedProjects();
+import { labels, localizedPath, type Locale, type Section } from '../i18n/routes';
+interface Props { locale: Locale; section?: Section }
+const { locale, section } = Astro.props;
+const t = labels[locale];
+const title = section ? t[section] : t.home;
+---
+<Base locale={locale} path={section ? '/' + section + '/' : '/'} title={title} noIndex>
+  <div class="panel max-w-3xl">
+    <p class="mono text-xs uppercase tracking-widest muted">Thomas Filemon</p>
+    <h1 class="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">{section ? title : t.intro}</h1>
+    <p class="mt-4 muted">{t.pending}</p>
+    {!section && <a class="mt-6 inline-block rounded-lg border border-[var(--border)] px-4 py-2 font-medium" href={localizedPath(locale,'/projects/')}>{t.explore} →</a>}
+  </div>
+</Base>

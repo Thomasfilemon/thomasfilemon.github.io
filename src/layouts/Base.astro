@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import { labels, localizedPath, type Locale } from '../i18n/routes';
+interface Props { locale: Locale; path: string; title: string; description?: string; alternate?: boolean; noIndex?: boolean }
+const { locale, path, title, description = 'Thomas Filemon — personal portfolio', alternate = true, noIndex = false } = Astro.props;
+const canonical = new URL(localizedPath(locale, path), Astro.site);
+---
+<!doctype html>
+<html lang={locale}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} | Thomas Filemon</title>
+  <meta name="description" content={description} />
+  {noIndex && <meta name="robots" content="noindex" />}
+  <link rel="canonical" href={canonical} />
+  {alternate && ['en','id'].map(lang => <link rel="alternate" hreflang={lang} href={new URL(localizedPath(lang as Locale,path), Astro.site)} />)}
+  <meta property="og:title" content={title + ' | Thomas Filemon'} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical.toString()} />
+  <script is:inline>
+    try { const t = localStorage.getItem('portfolio-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">{labels[locale].skip}</a>
+  <Header locale={locale} path={path} alternate={alternate}/>
+  <main id="main" class="wrap min-h-[65vh] py-12 sm:py-20"><slot /></main>
+  <footer class="wrap border-t border-[var(--border)] py-6 text-sm muted">Thomas Filemon · <a href="https://github.com/Thomasfilemon">GitHub</a></footer>
+</body>
+</html>

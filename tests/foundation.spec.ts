@@ -1,0 +1,32 @@
+import { test, expect } from '@playwright/test';
+test('navigation and language switching preserve page context', async ({page}) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading',{level:1})).toBeVisible();
+  await page.getByRole('navigation').getByRole('link',{name:'Projects'}).click();
+  await expect(page).toHaveURL(/\/projects\/$/);
+  await page.getByRole('link',{name:'Bahasa Indonesia'}).click();
+  await expect(page).toHaveURL(/\/id\/projects\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang','id');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Proyek');
+  await page.getByRole('link',{name:'English',exact:true}).click();
+  await expect(page).toHaveURL(/\/projects\/$/);
+});
+test('theme persists and can return to system', async ({page}) => {
+  await page.goto('/');
+  await page.locator('#theme-select').selectOption('dark');
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  await page.locator('#theme-select').selectOption('light');
+  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+  await page.locator('#theme-select').selectOption('system');
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme',/.+/);
+});
+test('all foundational routes render without horizontal overflow', async ({page}) => {
+  for (const prefix of ['', '/id']) for (const section of ['', 'about/', 'projects/', 'resume/', 'contact/']) {
+    const response = await page.goto(prefix + '/' + section);
+    expect(response?.ok()).toBeTruthy();
+    await expect(page.getByRole('heading',{level:1})).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  }
+});

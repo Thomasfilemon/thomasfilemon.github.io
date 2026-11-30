@@ -1,3 +1,2 @@
 # Thomas Filemon — Personal Portfolio
-
-Repository initialized. Development takes place on `development`. No production deployment has been approved.
+Phase 1 foundation (not production-ready). Node 24 and npm. Run npm ci, npm run dev, npm run check, npm run build, npm test (after installing Chromium with npx playwright install chromium). Use development for changes. The main branch intentionally contains no deployable application until release approval. robots.txt blocks crawlers during foundation. No deployment workflow yet. See PROJECT_SPEC.md and ROADMAP.md.
