@@ -1,0 +1,17 @@
+---
+import { profile } from '../data/profile';
+import { localizedPath,type Locale } from '../i18n/routes';
+import { ArrowUpRight, ArrowRight } from '@lucide/astro';
+interface Props {locale:Locale; catalog?:boolean}
+const {locale,catalog=false}=Astro.props;
+const p=profile[locale];
+---
+<section class="content-section" aria-labelledby="selected-work">
+  <div class="section-heading"><h2 id="selected-work" class="section-title">{p.headings.selected}</h2>{!catalog && <a href={localizedPath(locale,'/projects/')} class="inline-link">{p.headings.project}<ArrowRight size={16} aria-hidden="true"/></a>}</div>
+  <div class="project-grid">{p.projects.map((project,i)=><article class:list={['panel','project-card',i===0&&'flagship']}>
+    <div class="project-top"><span class="eyebrow">0{i+1} / {i===0?(locale==='en'?'FEATURED':'UNGGULAN'):(locale==='en'?'PROJECT':'PROYEK')}</span><span class="status-label">{project.type}</span></div>
+    <h3>{project.title}</h3><p class="muted">{project.description}</p>
+    <ul class="tags">{project.stack.map(t=><li>{t}</li>)}</ul>
+    <a href={project.url} class="inline-link">{project.action}<ArrowUpRight size={16} aria-hidden="true"/></a>
+  </article>)}</div>
+</section>

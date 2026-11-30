@@ -30,3 +30,19 @@ test('all foundational routes render without horizontal overflow', async ({page}
     expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
   }
 });
+test('personal branding content and contact channels are present in both languages', async ({page}) => {
+  for (const prefix of ['', '/id']) {
+    await page.goto(prefix+'/');
+    await expect(page.getByRole('heading',{level:1})).toHaveText('Thomas Filemon.');
+    await expect(page.getByRole('heading',{name:'Thomas IDX Lab'})).toBeVisible();
+    await expect(page.getByRole('heading',{name:'CourtHost'})).toBeVisible();
+    await page.goto(prefix+'/about/');
+    await expect(page.getByText('Hacktiv8 Indonesia · Maju Bareng AI')).toBeVisible();
+    await expect(page.getByText('Bank Mega Syariah')).toBeVisible();
+    await page.goto(prefix+'/resume/');
+    await expect(page.getByText('Thomas Filemon, S.Kom.')).toBeVisible();
+    await page.goto(prefix+'/contact/');
+    await expect(page.locator('main a[href="https://www.linkedin.com/in/thomas-filemon22"]')).toBeVisible();
+    await expect(page.locator('main a[href="mailto:thomasfilemon22@gmail.com"]')).toBeVisible();
+  }
+});

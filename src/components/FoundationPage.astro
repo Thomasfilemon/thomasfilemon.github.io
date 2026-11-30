@@ -1,18 +1,64 @@
 ---
 import Base from '../layouts/Base.astro';
+import ProfileSections from './ProfileSections.astro';
+import SelectedWork from './SelectedWork.astro';
 import { publishedProjects } from '../content/published';
-await publishedProjects();
 import { labels, localizedPath, type Locale, type Section } from '../i18n/routes';
+import { profile,links } from '../data/profile';
+import { ArrowRight,ArrowUpRight,MapPin,Mail,Code,BriefcaseBusiness } from '@lucide/astro';
+await publishedProjects();
 interface Props { locale: Locale; section?: Section }
 const { locale, section } = Astro.props;
 const t = labels[locale];
-const title = section ? t[section] : t.home;
+const p=profile[locale];
+const h=p.headings;
+const title = section ? t[section] : p.role;
 ---
-<Base locale={locale} path={section ? '/' + section + '/' : '/'} title={title} noIndex>
-  <div class="panel max-w-3xl">
-    <p class="mono text-xs uppercase tracking-widest muted">Thomas Filemon</p>
-    <h1 class="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">{section ? title : t.intro}</h1>
-    <p class="mt-4 muted">{t.pending}</p>
-    {!section && <a class="mt-6 inline-block rounded-lg border border-[var(--border)] px-4 py-2 font-medium" href={localizedPath(locale,'/projects/')}>{t.explore} →</a>}
-  </div>
+<Base locale={locale} path={section ? '/' + section + '/' : '/'} title={title} description={section==='contact'?h.contactIntro:section==='resume'?h.resumeIntro:section==='projects'?h.projectsIntro:p.intro} noIndex>
+  {!section && <>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow hero-kicker"><span class="dot"></span>{p.role}</p>
+        <h1 class="hero-title">Thomas Filemon<span class="accent">.</span></h1>
+        <p class="hero-tagline">{t.intro}</p>
+        <p class="hero-intro muted">{p.intro}</p>
+        <div class="actions"><a class="button primary" href={localizedPath(locale,'/projects/')}>{h.project}<ArrowRight size={18} aria-hidden="true"/></a><a class="button secondary" href={localizedPath(locale,'/resume/')}>{h.viewResume}</a></div>
+        <div class="hero-links"><span><MapPin size={17} aria-hidden="true"/>{p.location}</span><a href={links.github}><Code size={17} aria-hidden="true"/>GitHub</a><a href={links.linkedin}><BriefcaseBusiness size={17} aria-hidden="true"/>LinkedIn</a></div>
+      </div>
+      <aside class="hero-aside panel" aria-label={locale==='en'?'Professional snapshot':'Ringkasan profesional'}>
+        <p class="eyebrow">{locale==='en'?'Professional snapshot':'Ringkasan profesional'}</p>
+        <div class="snapshot-item"><span class="muted">{locale==='en'?'Current role':'Peran saat ini'}</span><strong>Data Center Staff</strong><span>Bank Mega Syariah</span></div>
+        <div class="snapshot-item"><span class="muted">{locale==='en'?'Background':'Latar belakang'}</span><strong>{p.education.degree}</strong><span>{p.education.institution}</span></div>
+        <div class="snapshot-item"><span class="muted">{locale==='en'?'Also working on':'Juga mengerjakan'}</span><strong>{locale==='en'?'Freelance software development':'Pengembangan software freelance'}</strong><span>{locale==='en'?'Web, backend & data':'Web, backend & data'}</span></div>
+        <a href={localizedPath(locale,'/about/')} class="inline-link">{h.more}<ArrowRight size={16} aria-hidden="true"/></a>
+      </aside>
+    </section>
+    <SelectedWork locale={locale}/>
+    <ProfileSections locale={locale} section="skills"/>
+    <ProfileSections locale={locale} section="experience" compact/>
+    <ProfileSections locale={locale} section="education"/>
+    <section class="contact-banner panel"><div><h2 class="section-title">{h.contact}</h2><p class="muted">{h.contactIntro}</p></div><a class="button primary" href={localizedPath(locale,'/contact/')}>{t.contact}<ArrowRight size={18} aria-hidden="true"/></a></section>
+  </>}
+  {section==='about' && <>
+    <header class="page-intro"><p class="eyebrow">Thomas Filemon</p><h1>{h.about}</h1><p class="muted">{p.about}</p></header>
+    <div class="about-grid"><article class="panel"><h2 class="section-title">{h.philosophy}</h2><p>{p.philosophy}</p></article><article class="panel"><h2 class="section-title">{h.interests}</h2><p>{p.interests}</p></article><article class="panel"><h2 class="section-title">{h.goals}</h2><p>{p.goals}</p></article></div>
+    <ProfileSections locale={locale} section="experience"/>
+    <ProfileSections locale={locale} section="education"/>
+    <ProfileSections locale={locale} section="credentials"/>
+  </>}
+  {section==='resume' && <>
+    <header class="page-intro"><p class="eyebrow">{p.location}</p><h1>{h.resume}</h1><p class="muted">{h.resumeIntro}</p><p class="muted text-sm mt-4">{h.pdfPending}</p></header>
+    <div class="resume-sheet"><h2 class="text-2xl font-semibold">Thomas Filemon, S.Kom.</h2><p class="muted">{p.role}</p><p class="mt-4">{p.intro}</p><ProfileSections locale={locale} section="experience"/><ProfileSections locale={locale} section="skills"/><ProfileSections locale={locale} section="education"/><ProfileSections locale={locale} section="credentials"/></div>
+  </>}
+  {section==='contact' && <>
+    <header class="page-intro"><p class="eyebrow">{p.location}</p><h1>{h.contact}</h1><p class="muted">{h.contactIntro}</p></header>
+    <div class="contact-grid">
+      {[{title:'Email',url:links.email,Icon:Mail,subtitle:'thomasfilemon22@gmail.com'},{title:'LinkedIn',url:links.linkedin,Icon:BriefcaseBusiness,subtitle:'Thomas Filemon'},{title:'GitHub',url:links.github,Icon:Code,subtitle:'@Thomasfilemon'}].map(c=><a class="panel contact-card" href={c.url}><c.Icon size={24} aria-hidden="true"/><div><h2 class="item-title">{c.title}</h2><p class="muted">{c.subtitle}</p></div><ArrowUpRight size={18} aria-hidden="true"/></a>)}
+    </div>
+  </>}
+  {section==='projects' && <>
+    <header class="page-intro"><p class="eyebrow">Thomas Filemon</p><h1>{t.projects}</h1><p class="muted">{h.projectsIntro}</p></header>
+    <SelectedWork locale={locale} catalog/>
+    <article class="panel"><p class="eyebrow">{h.freelance}</p><h2 class="item-title">Freight Management System</h2><p class="muted mt-2">{p.experience[1].details[2]}</p></article>
+  </>}
 </Base>
