@@ -1,0 +1,48 @@
+name: Live release smoke check
+on:
+  push:
+    branches: [release-smoke-v1]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify public portfolio and independent IDX
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, time
+          base = 'https://thomasfilemon.github.io'
+          checks = [
+              ('/', 200, b'Thomas Filemon'),
+              ('/id/', 200, b'lang="id"'),
+              ('/projects/', 200, b'Thomas IDX Lab'),
+              ('/projects/thomas-idx-lab/', 200, b'Thomas IDX Lab'),
+              ('/id/projects/thomas-idx-lab/', 200, b'Thomas IDX Lab'),
+              ('/resume/thomas-filemon.pdf', 200, b'%PDF-'),
+              ('/robots.txt', 200, b'Allow: /'),
+              ('/sitemap-index.xml', 200, b'sitemap'),
+              ('/release-smoke-unknown-page/', 404, b'Page not found'),
+              ('/idx/', 200, b'Thomas IDX Lab'),
+          ]
+          for path, expected, marker in checks:
+              for attempt in range(5):
+                  try:
+                      response = urllib.request.urlopen(urllib.request.Request(base+path, headers={'User-Agent':'PortfolioReleaseSmoke/1.0'}), timeout=30)
+                  except urllib.error.HTTPError as exc:
+                      response = exc
+                  except OSError:
+                      if attempt == 4: raise
+                      time.sleep(5); continue
+                  with response:
+                      status = response.code
+                      final = response.geturl()
+                      body = response.read()
+                  if status == expected and marker.lower() in body.lower() and final.rstrip('/') == (base+path).rstrip('/'):
+                      print(f'PASS {path}: HTTP {status}, expected content, no unexpected redirect', flush=True)
+                      break
+                  if attempt == 4:
+                      raise RuntimeError(f'{path}: HTTP {status}, final={final}, marker present={marker.lower() in body.lower()}')
+                  time.sleep(5)
+          PY
