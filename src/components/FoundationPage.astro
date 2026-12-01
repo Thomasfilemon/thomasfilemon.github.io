@@ -14,7 +14,7 @@ const p=profile[locale];
 const h=p.headings;
 const title = section ? t[section] : p.role;
 ---
-<Base locale={locale} path={section ? '/' + section + '/' : '/'} title={title} description={section==='contact'?h.contactIntro:section==='resume'?h.resumeIntro:section==='projects'?h.projectsIntro:p.intro} noIndex>
+<Base locale={locale} path={section ? '/' + section + '/' : '/'} title={title} description={section==='contact'?h.contactIntro:section==='resume'?h.resumeIntro:section==='projects'?h.projectsIntro:p.intro}>
   {!section && <>
     <section class="hero">
       <div class="hero-copy">

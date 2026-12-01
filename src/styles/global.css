@@ -70,7 +70,7 @@ select { color:var(--text); background:var(--surface); border:1px solid var(--bo
 @media(min-width:900px){.hero{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.project-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.contact-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media print{header,footer,.skip,.page-intro{display:none!important}body{background:white;color:black}.wrap{width:100%;padding:0}.resume-sheet{max-width:none}.panel{border:0;padding:0}.content-section{margin:1rem 0}.muted,.eyebrow,.bullet-list{color:#333}.tags li{background:white;border:0;padding:0 .2rem}.credential,.timeline-row{break-inside:avoid}}
 header nav a{color:var(--muted);min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
-header nav a[aria-current="page"]{color:var(--text);font-weight:650;text-decoration:underline;text-underline-offset:7px}
+header nav a[aria-current="page"],header nav a.section-active{color:var(--text);font-weight:650;text-decoration:underline;text-underline-offset:7px}
 header nav a:hover{color:var(--accent)}
 header select{min-height:44px}
 .project-cover{width:100%;height:auto;object-fit:contain;border:1px solid var(--border);border-radius:.65rem;background:#0c1017}
@@ -91,3 +91,11 @@ header select{min-height:44px}
 .case-prose li+li{margin-top:.5rem}
 .case-prose a{text-decoration:underline;overflow-wrap:anywhere}
 @media(min-width:700px){.architecture-flow{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}.architecture-flow li:not(:last-child)::after{content:"→";bottom:auto;left:auto;right:-1.05rem;top:50%;transform:translateY(-50%)}}
+
+/* Accessible touch targets and narrow viewport resilience. */
+.hero-links a,header a[href][hreflang],footer a,.inline-link{min-height:44px;display:inline-flex;align-items:center}
+#main:focus{outline:none}
+.project-card,.panel,.page-intro{min-width:0;overflow-wrap:break-word}
+@media(max-width:380px){.hero-title{font-size:2.5rem}.hero-tagline{font-size:1.2rem}header .wrap{gap:.65rem}header nav{column-gap:.8rem}.contact-card{gap:.65rem}}
+.case-prose img[src="/projects/thomas-market.webp"]{aspect-ratio:884/650;width:100%}
+footer a{text-decoration:underline}

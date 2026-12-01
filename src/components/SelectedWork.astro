@@ -16,8 +16,8 @@ const status = {en:{production:'Deployed portfolio fork','in-development':'In de
     {project.cover && <img class="project-cover" src={project.cover} alt={project.coverAlt!} loading="lazy" decoding="async" width={project.coverWidth} height={project.coverHeight}/>}
     <h3>{project.title}</h3><p class="muted">{project.description}</p>
     <ul class="tags">{project.technologies.map(t=><li>{t}</li>)}</ul>
-    <div class="project-actions"><a href={localizedPath(locale,'/projects/'+project.slug+'/')} class="inline-link">{locale==='en'?'Read case study':'Baca studi kasus'}<ArrowRight size={16} aria-hidden="true"/></a>
-    {project.demo && <a href={project.demo} class="inline-link">{locale==='en'?'Live demo':'Demo'}<ArrowUpRight size={16} aria-hidden="true"/></a>}
-    {project.repository && <a href={project.repository} class="inline-link">GitHub<ArrowUpRight size={16} aria-hidden="true"/></a>}</div>
+    <div class="project-actions"><a href={localizedPath(locale,'/projects/'+project.slug+'/')} class="inline-link" aria-label={(locale==='en'?'Read case study: ':'Baca studi kasus: ')+project.title}>{locale==='en'?'Read case study':'Baca studi kasus'}<ArrowRight size={16} aria-hidden="true"/></a>
+    {project.demo && <a href={project.demo} class="inline-link" aria-label={(locale==='en'?'Live demo: ':'Demo: ')+project.title}>{locale==='en'?'Live demo':'Demo'}<ArrowUpRight size={16} aria-hidden="true"/></a>}
+    {project.repository && <a href={project.repository} class="inline-link" aria-label={'GitHub: '+project.title}>GitHub<ArrowUpRight size={16} aria-hidden="true"/></a>}</div>
   </article>)}</div>
 </section>
