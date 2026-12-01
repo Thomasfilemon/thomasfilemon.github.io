@@ -1,0 +1,4 @@
+# Agent instructions
+Owner is final decision-maker. Follow PROJECT_SPEC.md and ROADMAP.md. Prioritize correctness, security, maintainability, simplicity, scalability, development speed.
+Work only in Thomasfilemon/thomasfilemon.github.io; never modify IDX or other repositories. No credentials, personal contact details without approval, confidential project details, invented claims, paid services or unnecessary frameworks. Attribute upstream and distinguish documented from independently tested results. Use reusable static layouts and complete EN/ID translations.
+Use development for integration, main for production. Inspect state first, commit coherent changes, verify npm ci, check, build, Playwright and links. Stop after each phase for approval; no merge/deploy without explicit production approval. Report files, commits, decisions, alternatives, evidence, limitations and blockers.

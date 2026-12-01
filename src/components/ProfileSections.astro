@@ -1,0 +1,14 @@
+---
+import { profile, credentials } from '../data/profile';
+import type { Locale } from '../i18n/routes';
+interface Props { locale:Locale; section:'experience'|'education'|'skills'|'credentials'; compact?:boolean }
+const {locale, section, compact=false}=Astro.props;
+const p=profile[locale];
+---
+<section class="content-section" aria-labelledby={section}>
+  <h2 id={section} class="section-title">{p.headings[section]}</h2>
+  {section==='experience' && <div class="timeline">{p.experience.map(e=><article class="timeline-row"><p class="eyebrow">{e.period}</p><div><h3 class="item-title">{e.role}</h3><p class="muted mb-3">{e.organization}</p><ul class="bullet-list">{(compact?e.details.slice(0,2):e.details).map(d=><li>{d}</li>)}</ul></div></article>)}</div>}
+  {section==='education' && <div class="panel"><p class="eyebrow">{p.education.period}</p><h3 class="item-title">{p.education.degree}</h3><p>{p.education.institution} · {p.education.gpa}</p><p class="muted mt-2">{p.education.thesis}</p></div>}
+  {section==='skills' && <div class="skill-grid">{p.skills.map(s=><article class="panel"><h3 class="item-title mb-3">{s.title}</h3><ul class="tags">{s.items.map(i=><li>{i}</li>)}</ul></article>)}</div>}
+  {section==='credentials' && <div class="credential-list">{credentials.map(c=><article class="credential"><div><p class="eyebrow">{p.headings[c.type]} · {c.date}</p><h3 class="item-title">{c.title}</h3><p class="muted">{c.issuer}</p></div></article>)}</div>}
+</section>

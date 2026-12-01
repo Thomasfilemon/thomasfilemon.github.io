@@ -1,0 +1,8 @@
+---
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+import { publishedProjects } from '../../../content/published';
+import type { CollectionEntry } from 'astro:content';
+export async function getStaticPaths(){return (await publishedProjects()).filter(e=>e.data.language==='id').map(entry=>({params:{slug:entry.data.slug},props:{entry}}))}
+const {entry}=Astro.props as {entry:CollectionEntry<'projects'>};
+---
+<ProjectDetail entry={entry}/>

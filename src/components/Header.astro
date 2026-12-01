@@ -1,0 +1,32 @@
+---
+import { labels, localizedPath, sections, type Locale } from '../i18n/routes';
+import { SunMoon } from '@lucide/astro';
+interface Props { locale: Locale; path: string; alternate?: boolean }
+const { locale, path, alternate = true } = Astro.props;
+const t = labels[locale];
+const other = locale === 'en' ? 'id' : 'en';
+---
+<header class="border-b border-[var(--border)]">
+  <div class="wrap flex flex-wrap items-center justify-between gap-4 py-5">
+    <a href={localizedPath(locale)} class="font-semibold tracking-tight text-[var(--text)] no-underline">Thomas Filemon<span class="text-[var(--accent)]">.</span></a>
+    <nav aria-label={locale === 'en' ? 'Main navigation' : 'Navigasi utama'} class="flex flex-wrap gap-x-4 gap-y-2 text-sm order-last w-full sm:w-auto sm:order-none">
+      {sections.map(s => <a href={localizedPath(locale, '/' + s + '/')} aria-current={path === '/' + s + '/' ? 'page' : undefined} class:list={['py-2',path.startsWith('/projects/')&&s==='projects'&&'section-active']}>{t[s]}</a>)}
+    </nav>
+    <div class="flex items-center gap-3 text-sm">
+      {alternate && <a href={localizedPath(other, path)} hreflang={other} lang={other} aria-label={other === 'id' ? 'EN / ID — Bahasa Indonesia' : 'ID / EN — English'}>{locale.toUpperCase()} / <strong>{other.toUpperCase()}</strong></a>}
+      <label class="flex items-center gap-1"><SunMoon size={18} aria-hidden="true"/><span class="sr-only">{t.theme}</span><select id="theme-select"><option value="system">{t.system}</option><option value="light">{t.light}</option><option value="dark">{t.dark}</option></select></label>
+    </div>
+  </div>
+</header>
+<script>
+  const select = document.querySelector<HTMLSelectElement>('#theme-select');
+  if (select) {
+    try { const saved = localStorage.getItem('portfolio-theme'); if (saved === 'light' || saved === 'dark') select.value = saved; } catch {}
+    select.addEventListener('change', () => {
+      const value = select.value;
+      if (value === 'light' || value === 'dark') document.documentElement.dataset.theme = value;
+      else delete document.documentElement.dataset.theme;
+      try { localStorage.setItem('portfolio-theme', value); } catch {}
+    });
+  }
+</script>
