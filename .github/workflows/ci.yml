@@ -1,7 +1,8 @@
-name: Portfolio CI
+name: Portfolio CI and Pages
 on:
   push:
     branches: [development, main]
+  workflow_dispatch:
   pull_request:
     branches: [development, main]
 env:
@@ -32,6 +33,11 @@ jobs:
       - run: npm test
         env:
           PORTFOLIO_RELEASE: "1"
+      - name: Package verified static release
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+          retention-days: 3
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -39,3 +45,24 @@ jobs:
           path: test-results/visual/
           if-no-files-found: warn
           retention-days: 7
+
+  deploy:
+    if: github.repository == 'Thomasfilemon/thomasfilemon.github.io' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: portfolio-pages-production
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Verify Pages configuration
+        uses: actions/configure-pages@v5
+      - name: Deploy verified artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

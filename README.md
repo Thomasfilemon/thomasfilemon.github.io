@@ -15,3 +15,6 @@ Development builds set noindex and disallow crawling. To test production output,
 The CI validates both build modes, npm security advisories, internal links, asset budgets, accessibility rules and desktop/mobile browser interactions. Screenshots are available in CI artifacts for manual inspection. No third-party runtime scripts or paid infrastructure.
 
 Project content maintenance: see src/content/README.md. Replace the PDF only with the owner's approved public version. See PROJECT_SPEC.md and ROADMAP.md. Never modify the independent IDX application or generate a portfolio route under /idx/.
+
+## Release
+See [RELEASE.md](RELEASE.md) for approval, Pages configuration, verification and rollback. The Pages package is built and validated in CI; only the approved main branch can deploy.
