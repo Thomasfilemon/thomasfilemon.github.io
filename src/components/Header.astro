@@ -13,7 +13,7 @@ const other = locale === 'en' ? 'id' : 'en';
       {sections.map(s => <a href={localizedPath(locale, '/' + s + '/')} aria-current={path === '/' + s + '/' ? 'page' : undefined} class:list={['py-2',path.startsWith('/projects/')&&s==='projects'&&'section-active']}>{t[s]}</a>)}
     </nav>
     <div class="flex items-center gap-3 text-sm">
-      {alternate && <a href={localizedPath(other, path)} hreflang={other} lang={other} aria-label={other === 'id' ? 'Bahasa Indonesia' : 'English'}>{locale.toUpperCase()} / <strong>{other.toUpperCase()}</strong></a>}
+      {alternate && <a href={localizedPath(other, path)} hreflang={other} lang={other} aria-label={other === 'id' ? 'EN / ID — Bahasa Indonesia' : 'ID / EN — English'}>{locale.toUpperCase()} / <strong>{other.toUpperCase()}</strong></a>}
       <label class="flex items-center gap-1"><SunMoon size={18} aria-hidden="true"/><span class="sr-only">{t.theme}</span><select id="theme-select"><option value="system">{t.system}</option><option value="light">{t.light}</option><option value="dark">{t.dark}</option></select></label>
     </div>
   </div>

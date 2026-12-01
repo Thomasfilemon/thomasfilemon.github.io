@@ -4,11 +4,11 @@ test('navigation and language switching preserve page context', async ({page}) =
   await expect(page.getByRole('heading',{level:1})).toBeVisible();
   await page.getByRole('navigation').getByRole('link',{name:'Projects'}).click();
   await expect(page).toHaveURL(/\/projects\/$/);
-  await page.getByRole('link',{name:'Bahasa Indonesia'}).click();
+  await page.getByRole('link',{name:/Bahasa Indonesia/}).click();
   await expect(page).toHaveURL(/\/id\/projects\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang','id');
   await expect(page.getByRole('heading',{level:1})).toHaveText('Proyek');
-  await page.getByRole('link',{name:'English',exact:true}).click();
+  await page.getByRole('link',{name:/English/}).click();
   await expect(page).toHaveURL(/\/projects\/$/);
 });
 test('theme persists and can return to system', async ({page}) => {
@@ -53,7 +53,7 @@ test('project details, locale context and optional links',async({page})=>{
   await page.locator('main a[href="'+prefix+'/projects/thomas-idx-lab/"]').click();
   await expect(page.getByRole('heading',{level:1})).toHaveText('Thomas IDX Lab');
   await expect(page.locator('main img').first()).toBeVisible();
-  await page.getByRole('link',{name:prefix?'English':'Bahasa Indonesia',exact:true}).click();
+  await page.getByRole('link',{name:prefix?/English/:/Bahasa Indonesia/}).click();
   await expect(page).toHaveURL(new RegExp((prefix?'':'/id')+'/projects/thomas-idx-lab/$'));
   await page.goto(prefix+'/projects/courthost/');
   await expect(page.getByRole('heading',{level:1})).toHaveText('CourtHost');
